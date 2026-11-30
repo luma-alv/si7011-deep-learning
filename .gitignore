@@ -15,3 +15,7 @@ data/
 *.safetensors
 mlruns/
 mlflow.db
+
+# Resultados ejecutados (tablas de MLflow, predicciones) sí se suben
+!evento*/resultados/
+!evento*/resultados/*
