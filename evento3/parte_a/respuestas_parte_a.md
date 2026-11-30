@@ -84,12 +84,12 @@ a) El preentrenamiento, porque DistilBERT ya trae el conocimiento del lenguaje a
 
 b) Porque el vector CLS de un modelo preentrenado sin adaptar no está afinado para el sentimiento y la sonda tiene solo 769 parámetros para aprovecharlo. Los modelos ajustados, con 0.886 y 0.891, modifican sus capas internas para la tarea y el dominio, algo que el congelado no puede hacer, y por eso saca 0.801.
 
-c) Elegiría LoRA, con un adaptador por tarea sobre el mismo backbone congelado, porque el modelo base se carga una sola vez en la GPU de 16 GB y cada adaptador pesa unos pocos MB.
+c) La mejor opción es LoRA, con un adaptador por tarea sobre el mismo backbone congelado, porque el modelo base se carga una sola vez en la GPU de 16 GB y cada adaptador pesa unos pocos MB.
 
-Cambiaría tres cosas:
+Habría que cambiar tres cosas:
 
-1. Usaría un modelo preentrenado en español o multilingüe, porque el DistilBERT en inglés no sirve para notas en español.
-2. Como son solo 800 notas, usaría validación cruzada separando por paciente para evitar fugas, mediría con F1 macro e informaría la incertidumbre.
-3. Procesaría los datos de forma local, porque son datos clínicos.
+1. Usar un modelo preentrenado en español o multilingüe, porque el DistilBERT en inglés no sirve para notas en español.
+2. Como son solo 800 notas, usar validación cruzada separando por paciente para evitar fugas, medir con F1 macro e informar la incertidumbre.
+3. Procesar los datos de forma local, porque son datos clínicos.
 
-Como línea base pondría una sonda logística sobre el modelo congelado y también TF-IDF con regresión logística, para ver cuánto ganan de verdad los adaptadores.
+Como línea base sirven una sonda logística sobre el modelo congelado y también TF-IDF con regresión logística, para ver cuánto ganan de verdad los adaptadores.

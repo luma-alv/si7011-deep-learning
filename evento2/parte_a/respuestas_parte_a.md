@@ -26,7 +26,7 @@ a) La B es la que no tiene BatchNorm, y se nota porque casi no aprende, con 0.50
 
 b) La comparación que lo muestra es A contra C, porque la A tiene menos accuracy de entrenamiento, 0.688 contra 0.800, pero más de validación, 0.656 contra 0.611, ya que la augmentation le impide a la red memorizar las imágenes.
 
-Para verlo calcularía la diferencia entre entrenamiento y validación, que es 0.189 en la C y solo 0.032 en la A.
+Para verlo basta calcular la diferencia entre entrenamiento y validación, que es 0.189 en la C y solo 0.032 en la A.
 
 ## 4. Profundidad y atajos
 
