@@ -1,45 +1,61 @@
 # Evento 1 · Parte A: respuestas
 
-Respuestas a `examen_parte_a.pdf` (S01–S02). Cada literal va en una o dos frases, con números leídos de las figuras.
+Respuestas a examen_parte_a.pdf (S01–S02).
 
 ## 1. Dos corridas
 
-**a)** **Corrida A:** sobreajusta. La pérdida de entrenamiento baja de ≈0.92 a ≈0.02, pero la de validación toca su mínimo (≈0.45, hacia la época 6) y luego sube y oscila hasta ≈0.8 en la época 30. **Corrida B:** subajusta, no ha convergido. Entrenamiento y validación bajan juntas, de ≈2.5 y ≈2.1 hasta ≈0.7, sin brecha, pero la pérdida sigue siendo alta y todavía desciende lentamente en la época 30.
+a) Corrida A: se está sobreajustando. La pérdida de entrenamiento baja de 0.92 a 0.02, pero la de validación toca su mínimo (0.45, cerca de la época 6) y después sube hasta 0.8 en la época 30. El modelo se está aprendiendo los datos de entrenamiento de memoria.
 
-**b)** **A:** *early stopping* en el mínimo de validación (≈ época 6) y más regularización (weight decay, Dropout o augmentation); funcionó si la pérdida de validación deja de subir y la brecha con entrenamiento se cierra. **B:** subir η o entrenar más épocas (o un modelo con más capacidad); funcionó si ambas curvas bajan más rápido, juntas, por debajo de ≈0.5 antes de la época 30.
+Corrida B: se queda corta (subajuste). Entrenamiento y validación bajan juntas, de 2.5 y 2.1 hasta 0.7, sin diferencia entre ellas, pero la pérdida sigue alta y todavía baja en la época 30. Le falta aprender más.
+
+b) Para A: parar el entrenamiento en el mínimo de validación (época 6) y regularizar más, con weight decay, dropout o augmentation. Funcionó si la pérdida de validación deja de subir y se acerca a la de entrenamiento.
+
+Para B: subir la tasa de aprendizaje, entrenar más épocas o usar un modelo más grande. Funcionó si las dos curvas bajan más rápido y llegan a menos de 0.5 antes de la época 30.
 
 ## 2. Un cálculo de varianza
 
-**a)** Factor = n_in · Var(W) · ½ = 400 · 0.05² · ½ = 400 · 0.0025 · ½ = **0.5**: la varianza se reduce a la mitad en cada capa.
+a) El factor por capa es n_in · Var(W) · 1/2 = 400 · 0.05² · 1/2 = 400 · 0.0025 · 1/2 = 0.5. La varianza se reduce a la mitad en cada capa.
 
-**b)** La varianza se multiplica por 0.5¹⁰, así que la desviación estándar por 0.5⁵ = 1/32 ≈ **0.031**: std(a₁₀) es ≈ 3 % de la inicial.
+b) Después de 10 capas la varianza queda multiplicada por 0.5^10, así que la desviación estándar queda multiplicada por 0.5^5 = 1/32, unos 0.031. Es más o menos el 3 % de la inicial.
 
-**c)** σ = √(2 / n_in) = √(2/400) = **0.0707**. Es la inicialización **He (Kaiming)**; el 2 compensa la mitad que anula ReLU.
+c) σ = raíz de (2/400) = 0.0707. Es la inicialización He (o Kaiming). El 2 compensa que ReLU apaga la mitad de las salidas.
 
 ## 3. Tres inicializaciones
 
-**a)** **I = He:** std(aₗ) se mantiene ≈ 1 (0.8–1.2) en las 15 capas y el gradiente ≈ 4–8 en todas. **II = PyTorch por defecto:** std cae de ≈0.33 a ≈0.02 en las primeras 5 capas y queda ahí, y el gradiente en las primeras capas es ≈10⁻⁵. **III = Xavier:** std baja de forma geométrica, de ≈0.7 en la capa 1 a ≈0.006 en la 15 (≈ ×0.7 por capa), porque con ReLU Xavier deja un factor de ½ en la varianza por capa.
+a) I es He: la desviación estándar de las activaciones se mantiene cerca de 1 (entre 0.8 y 1.2) en las 15 capas, y el gradiente está entre 4 y 8 en todas.
 
-**b)** Entrenaría **I (He)** con SGD. En II las primeras capas reciben gradientes de ≈10⁻⁵ y casi no se mueven; en III reciben ≈10⁻², unas 400 veces menos que en I, así que aprenden muy lento.
+II es la de PyTorch por defecto: la desviación cae de 0.33 a 0.02 en las primeras 5 capas y ahí se queda. El gradiente en las primeras capas es de apenas 1e-5.
+
+III es Xavier: la desviación baja de forma pareja, de 0.7 en la capa 1 a 0.006 en la 15 (más o menos ×0.7 por capa). Con ReLU, Xavier deja la varianza en la mitad en cada capa.
+
+b) Entrenaría I (He). En II las primeras capas reciben gradientes de 1e-5 y casi no se mueven. En III reciben 1e-2, unas 400 veces menos que en I, así que aprenden muy lento.
 
 ## 4. La pérdida inicial
 
-Para C = 7 clases balanceadas, un modelo sin entrenar que predice uniforme tiene pérdida ln 7 ≈ 1.95.
+Con 7 clases balanceadas, un modelo sin entrenar que da la misma probabilidad a todas tiene pérdida ln 7, que es más o menos 1.95.
 
-**a) 1.95:** está bien, es ln 7: el modelo parte sin preferencias ni sobreconfianza.
+a) 1.95: está bien. Es justo ln 7, el modelo parte sin preferencias.
 
-**b) 38.2:** está mal, es unas 20 veces ln 7: los logits son enormes, y sospecho una inicialización con escala demasiado grande o entradas sin estandarizar.
+b) 38.2: está mal. Es unas 20 veces ln 7, o sea que las salidas son enormes. Sospecho una inicialización con pesos muy grandes o datos sin estandarizar.
 
-**c) 0.03:** está mal, un modelo sin entrenar no puede ser tan bueno: sospecho una fuga (la etiqueta entre las entradas o validación mezclada con entrenamiento) o un error en el cálculo de la pérdida.
+c) 0.03: está mal. Un modelo sin entrenar no puede ser tan bueno. Sospecho una fuga (la etiqueta metida entre las entradas, o validación mezclada con entrenamiento) o un error al calcular la pérdida.
 
 ## 5. Tamaño del lote
 
-**a)** Usa lotes de 16 la **corrida Q**. (1) Su pérdida por mini-lote es muy ruidosa (oscila entre ≈0.1 y ≈1.5) porque cada gradiente sale de solo 16 ejemplos, mientras que la de P es suave. (2) Hace muchos más pasos por época (la curva tiene miles de puntos frente a unas decenas de P) y por eso tarda más por época, 0.82 s frente a 0.14 s.
+a) Usa lotes de 16 la corrida Q, por dos razones. Primero, su pérdida por mini-lote es muy ruidosa (salta entre 0.1 y 1.5) porque cada gradiente sale de solo 16 ejemplos, mientras que la de P es suave. Segundo, da muchos más pasos por época (su curva tiene miles de puntos y la de P unas decenas), y por eso cada época tarda más: 0.82 s contra 0.14 s.
 
-**b)** Subiría η, siguiendo la regla lineal: ×(1024/16) = ×64 (de 0.05 a ≈3.2; en la práctica algo menos, por ejemplo √64 = ×8, si no es estable). El *warmup* sube η de forma gradual en los primeros pasos para no divergir al inicio, cuando los gradientes son grandes y erráticos (en la figura el primer paso llega a ≈4).
+b) Subiría la tasa de aprendizaje con la regla lineal: ×(1024/16) = ×64, o sea de 0.05 a unos 3.2. En la práctica algo menos, por ejemplo ×8 (la raíz de 64), si con 3.2 no es estable.
+
+El warmup sube la tasa poco a poco al inicio para que no se descontrole cuando los gradientes son grandes y desordenados (en la figura el primer paso llega a 4).
 
 ## 6. Profundidad y weight decay
 
-**a)** **No estoy de acuerdo.** La red de 40 capas no sobreajusta: al final entrenamiento (≈0.53) y validación (≈0.58) están casi juntas, ambas bajando, y tuvo un pico inestable en la época 3 (≈1.3 en validación). La que muestra sobreajuste incipiente es la de 6 capas (validación sube de ≈0.38 a ≈0.43 mientras entrenamiento baja a ≈0.24). Agregar Dropout a una red que subajusta la empeoraría. Cambiaría lo que estabiliza la optimización: conexiones residuales y normalización, inicialización He, un η menor con *warmup* y más épocas.
+a) No estoy de acuerdo. La red de 40 capas no se sobreajusta: al final, entrenamiento (0.53) y validación (0.58) están juntas y las dos bajan. Tuvo un pico en la época 3 (1.3 en validación), pero se recuperó.
 
-**b)** **Adam con `weight_decay=λ`** suma λθ al gradiente (penalización L2), y esa suma pasa por la normalización adaptativa de Adam, así que el efecto del decaimiento queda dividido por √v y depende de cada parámetro. **AdamW** aplica el decaimiento directamente sobre los pesos (θ ← θ − η·λ·θ), por separado del paso adaptativo, así que la regularización es uniforme y η y λ se ajustan de forma independiente; por eso se prefiere AdamW (generaliza mejor).
+La que muestra un sobreajuste incipiente es la de 6 capas: la validación sube de 0.38 a 0.43 mientras el entrenamiento baja a 0.24. Agregar Dropout a una red que se queda corta la empeoraría.
+
+Cambiaría lo que ayuda a entrenar mejor: conexiones residuales, normalización, inicialización He, una tasa de aprendizaje menor con warmup y más épocas.
+
+b) Adam con weight_decay = λ suma λ·θ al gradiente (una penalización L2), y esa suma pasa por la normalización de Adam, así que el efecto cambia según cada parámetro.
+
+AdamW aplica el decaimiento directo sobre los pesos (θ ← θ − η·λ·θ), aparte del paso de Adam. Así la regularización es pareja y se pueden ajustar η y λ por separado. Por eso se prefiere AdamW.
