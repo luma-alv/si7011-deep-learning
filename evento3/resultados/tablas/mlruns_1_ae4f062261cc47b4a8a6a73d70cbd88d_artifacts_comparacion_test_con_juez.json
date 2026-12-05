@@ -1,0 +1,1 @@
+{"columns":["condici\u00f3n","J_test","perplejidad","respuestas con giros de la \u00e9poca","palabras por respuesta"],"data":[["base",2.5928707123,13.3680925201,0.0,76.2],["base + estilo en el prompt",2.5064327717,12.2611137634,0.0,55.9],["LoRA",1.9480891228,7.0152694458,0.9,60.05]]}

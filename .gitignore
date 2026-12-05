@@ -1,0 +1,21 @@
+# Sistema operativo y Office
+.DS_Store
+Thumbs.db
+~$*
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Datos, checkpoints, modelos y corridas (no se entregan)
+data/
+*.csv
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+mlruns/
+mlflow.db
+
+# Resultados ejecutados (tablas de MLflow, predicciones) sí se suben
+!evento*/resultados/
+!evento*/resultados/*

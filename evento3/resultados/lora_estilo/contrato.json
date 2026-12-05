@@ -1,0 +1,6 @@
+{
+ "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+ "max_tokens_pregunta": 128,
+ "max_nuevos": 150,
+ "plantilla": "chat de Qwen, sin sistema"
+}
